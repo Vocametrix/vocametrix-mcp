@@ -37,7 +37,15 @@ export const email = z
   .optional()
   .describe("Optional contact email used for upload tracking");
 
+// Each language is scored with the version of its validation study (see the
+// vocametrix://thresholds/avqi resource). Dutch keeps v02.03: its v03.01 text is not
+// documented here.
 export const AVQI_VERSION: Record<string, "v02.03" | "v03.01"> = {
-  en: "v02.03", nl: "v02.03", de: "v02.03",
-  fr: "v03.01", es: "v03.01", it: "v03.01",
+  nl: "v02.03",
+  en: "v03.01", de: "v03.01", fr: "v03.01", es: "v03.01", it: "v03.01",
 };
+
+// A cut-off holds for the sampling rate of its study. The French one (2.33, Pommée et al.
+// 2020) was established on recordings digitized at 11,025 Hz, where AVQI reads lower than
+// at 44.1 kHz: French is analysed at that rate.
+export const AVQI_SAMPLE_RATE: Record<string, string> = { fr: "11025" };

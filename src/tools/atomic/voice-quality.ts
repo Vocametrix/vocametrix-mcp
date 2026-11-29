@@ -3,7 +3,7 @@ import { z } from "zod";
 import { ApiClient } from "../../client.js";
 import { translateError } from "../../errors.js";
 import { ok, ANALYSIS_TOOL, GENERIC_OUTPUT_SCHEMA } from "../../utils/mcp.js";
-import { audioPath, gender, age, AVQI_VERSION } from "../../schemas/common.js";
+import { audioPath, gender, age, AVQI_VERSION, AVQI_SAMPLE_RATE } from "../../schemas/common.js";
 
 export function registerVoiceQualityTools(server: McpServer, client: ApiClient): void {
   // ── AVQI ────────────────────────────────────────────────────────────────────
@@ -11,8 +11,10 @@ export function registerVoiceQualityTools(server: McpServer, client: ApiClient):
     "vocametrix_calculate_avqi",
     "Calculate the Acoustic Voice Quality Index (AVQI), a clinically validated dysphonia score. " +
     "AVQI combines acoustic parameters from a sustained vowel AND connected speech (concatenated). " +
-    "AVQI version is chosen automatically from the patient language (en/nl/de → v02.03; fr/es/it → v03.01). " +
-    "Dysphonia thresholds: > 2.43 (French/Dutch) / > 2.97 (English). " +
+    "AVQI version is chosen automatically from the patient language (nl → v02.03; en/fr/es/de/it → v03.01). " +
+    "A cut-off only holds for the language, text and version of its validation study: read " +
+    "vocametrix://thresholds/avqi before interpreting the score. No validated severity bands exist; " +
+    "a score below the cut-off does not rule out dysphonia. " +
     "BEFORE CALLING: (1) Ask for or infer the patient language (en/fr/nl/es/de/it). " +
     "(2) Show the user the correct connected speech sentence for that language " +
     "(read vocametrix://recording-guide to get it) and ask them to record it. " +
@@ -33,6 +35,7 @@ export function registerVoiceQualityTools(server: McpServer, client: ApiClient):
           svFileId: svId,
           csFileId: csId,
           version,
+          ...(AVQI_SAMPLE_RATE[language] ? { sampleRate: AVQI_SAMPLE_RATE[language] } : {}),
         });
         return ok(result);
       } catch (e) { return translateError(e); }

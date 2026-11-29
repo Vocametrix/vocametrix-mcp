@@ -3,7 +3,7 @@ import { z } from "zod";
 import { ApiClient } from "../../client.js";
 import { translateError } from "../../errors.js";
 import { ok, ANALYSIS_TOOL, GENERIC_OUTPUT_SCHEMA } from "../../utils/mcp.js";
-import { age, gender, AVQI_VERSION } from "../../schemas/common.js";
+import { age, gender, AVQI_VERSION, AVQI_SAMPLE_RATE } from "../../schemas/common.js";
 
 export function registerFullVoiceAssessment(server: McpServer, client: ApiClient): void {
   server.tool(
@@ -11,7 +11,7 @@ export function registerFullVoiceAssessment(server: McpServer, client: ApiClient
     "Run a comprehensive clinical voice assessment in a single call. " +
     "Executes AVQI, CPP, multi-band HNR, jitter/shimmer, and spectral analysis in parallel, " +
     "then returns a unified JSON report with all metrics and clinical severity interpretation. " +
-    "AVQI version is derived automatically from the patient language (en/nl/de → v02.03; fr/es/it → v03.01). " +
+    "AVQI version is derived automatically from the patient language (nl → v02.03; en/fr/es/de/it → v03.01). " +
     "BEFORE CALLING: (1) Ask for or infer the patient language (en/fr/nl/es/de/it). " +
     "(2) Show the user the correct connected speech reference sentence for that language " +
     "(read vocametrix://recording-guide to get it) and ask them to record it. " +
@@ -39,7 +39,7 @@ export function registerFullVoiceAssessment(server: McpServer, client: ApiClient
 
         // Run all analyses in parallel
         const [avqi, cpp, hnr, jitterShimmer, spectral] = await Promise.all([
-          client.get("/api/calculate-avqi", { svFileId: svId, csFileId: csId, version }),
+          client.get("/api/calculate-avqi", { svFileId: svId, csFileId: csId, version, ...(AVQI_SAMPLE_RATE[language] ? { sampleRate: AVQI_SAMPLE_RATE[language] } : {}) }),
           client.get("/api/calculate-cpp", { svFileId: svId }),
           client.get("/api/calculate-hnr-multiband", { svFileId: svId, age: ageStr, gender: g }),
           client.get("/api/jitter-shimmer", { svFileId: svId }),

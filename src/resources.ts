@@ -2,26 +2,35 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 
 const THRESHOLDS: Record<string, string> = {
-  avqi: `# AVQI Clinical Thresholds (Acoustic Voice Quality Index)
+  avqi: `# AVQI reference cut-offs (Acoustic Voice Quality Index)
 
-Algorithm versions: v2.03 (Maryn & Weenink 2015), v3.01 (Barsties & Maryn 2015)
+A cut-off only holds for the language, the text read, the AVQI version and the recording
+conditions of its validation study. Say "above / below the cut-off validated in <study>",
+never "pathological". A score below the cut-off does not rule out dysphonia.
 
-## Interpretation (v3.01, language-independent)
-- Normal voice:      AVQI < 2.43  (some labs use 2.97 for English)
-- Mild dysphonia:    2.43 – 3.99
-- Moderate:          4.00 – 5.99
-- Severe dysphonia:  AVQI ≥ 6.00
+## Cut-offs used by this server (text to read: vocametrix://recording-guide)
 
-## Language-specific thresholds (v2.03)
-- French:  cutoff 2.43 (Maryn et al. 2017)
-- English: cutoff 2.97
-- Dutch:   cutoff 2.43
+| Language | Version | Cut-off | Study | Sensitivity / specificity |
+|---|---|---|---|---|
+| French | v03.01 | > 2.33 | Pommée et al., J Voice 2020 (27 syllables, Liège) | 59.8 % / 100 % |
+| US English | v03.01 | > 1.17 | Castillo-Allendes et al., J Clin Med 2023 (22 syllables) | 62 % / 95 % |
+| German | v03.01 | > 1.85 | Barsties v. Latoszek et al., J Voice 2020 (27 syllables) | 72 % / 90 % |
+| Italian | v03.01 | > 2.35 | Fantini et al., J Voice 2023 (25 syllables) | 90 % / 92 % |
+| Spanish | v03.01 | > 3.4 | Vila-Rovira, Rev Logop Foniatr Audiol 2025 | not re-checked in the full text |
+| Dutch | v02.03 | no verdict | text of the validation not documented here | |
 
-## Clinical notes
-- AVQI combines CPP and three spectral slope measures from connected speech + sustained vowel
-- Higher AVQI = worse voice quality
-- Validated in laryngeal pathology and functional dysphonia
-- Not validated for children under 18`,
+## Notes
+- French: the study digitized its recordings at 11,025 Hz. This server computes the French
+  AVQI at that rate; on synthetic voices the score is 0.5 to 1.1 lower there than at 44.1 kHz.
+- English: validated on US English speakers only.
+- Spanish: another validation (Delgado Hernández et al. 2018) found 2.28 with a different,
+  33-syllable text. The cut-off above goes with the sentences of the recording guide.
+- To our knowledge, no validated severity bands (mild / moderate / severe) exist for
+  AVQI v03.01. Do not grade severity from the score.
+- Meaningful change between two assessments: a drop of about 0.95 (Hosokawa et al.,
+  Laryngoscope 2024).
+- The 3 central seconds of the sustained vowel are analysed.
+- Higher AVQI = worse overall voice quality.`,
 
   dsi: `# DSI Clinical Thresholds (Dysphonia Severity Index)
 
@@ -214,20 +223,22 @@ Used by: AVQI, ABI, DSI, CPP, HNR, Jitter/Shimmer, Spectral, Formants, GNE, H1-H
 
 ## Connected Speech (CS)
 
-The patient reads a language-specific reference sentence aloud at a natural pace.
-This is a phonetically balanced clinical sentence — spontaneous or free speech is NOT valid.
+The patient reads the text of their language aloud at a natural pace, exactly as written,
+including where it stops. Each text is the one read in the AVQI validation study of that
+language, cut to the number of syllables that gives about 3 seconds of voiced speech:
+spontaneous or free speech is NOT valid, and neither is another sentence.
 Minimum duration: 3 seconds of actual speech.
 
 Used by: AVQI (required), ABI (required)
 
-| Language | Code | Reference sentence |
+| Language | Code | Text to read |
 |---|---|---|
-| English | en | "When the sunlight strikes raindrops in the air, they act like a prism and form a rainbow." |
+| English | en | "When the sunlight strikes raindrops in the air, they act as a prism and form a rainbow. The rain…" (first 22 syllables of the Rainbow Passage) |
 | French  | fr | "Quand Renée périt, un chat esseulé grogna fort. À cet instant, Vic sortit contempler le jour naissant." |
-| Dutch   | nl | "De noordenwind en de zon waren erover aan het redetwisten wie de sterkste was van hen beiden." |
-| Spanish | es | "Carmen tiene dos libros grandes. Elena toma doce platos nuevos. Teresa hace siete regalos pequeños." |
-| German  | de | "Der Nordwind und die Sonne stritten sich einmal, wer von ihnen beiden wohl der Stärkere wäre, als ein Wanderer, der in einen warmen Mantel gehüllt war, des Weges daherkam." |
-| Italian | it | "Si bisticciavano un giorno il vento della tramontana e il sole, l'uno pretendendo d'esser più forte dell'altro." |
+| Dutch   | nl | "De noordenwind en de zon waren erover aan het redetwisten wie de sterkste was van hen beiden." (not the text of a validation we have verified: no AVQI verdict) |
+| Spanish | es | "Hacen más fuerza si crece la asociación. Este bus de aquí para poco en el mes de agosto." |
+| German  | de | "Einst stritten sich Nordwind und Sonne, wer von Ihnen beiden wohl der Stärkere wäre, als ein Wanderer …" (first 27 syllables) |
+| Italian | it | "Il nuovo libro verde è sulla scatola. L'uomo e la donna mangiano le uova." (first 25 syllables) |
 
 ---
 
