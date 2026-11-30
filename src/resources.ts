@@ -16,7 +16,7 @@ never "pathological". A score below the cut-off does not rule out dysphonia.
 | US English | v03.01 | > 1.17 | Castillo-Allendes et al., J Clin Med 2023 (22 syllables) | 62 % / 95 % |
 | German | v03.01 | > 1.85 | Barsties v. Latoszek et al., J Voice 2020 (27 syllables) | 72 % / 90 % |
 | Italian | v03.01 | > 2.35 | Fantini et al., J Voice 2023 (25 syllables) | 90 % / 92 % |
-| Spanish | v03.01 | > 3.4 | Vila-Rovira, Rev Logop Foniatr Audiol 2025 | not re-checked in the full text |
+| Spanish | v03.01 | > 3.4 | Vila-Rovira, Rev Logop Foniatr Audiol 2025 (2 sentences) | 81 % / 72 % |
 | Dutch | v02.03 | no verdict | text of the validation not documented here | |
 
 ## Notes
