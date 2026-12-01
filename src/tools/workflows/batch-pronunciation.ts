@@ -45,14 +45,16 @@ export function registerBatchPronunciation(server: McpServer, client: ApiClient)
               blobURL,
               referenceText,
               locale,
-            }) as Record<string, unknown>;
+            }) as { NBest?: Array<Record<string, unknown>> };
 
+            // The API returns Azure's result: the scores sit on NBest[0].
+            const best = result.NBest?.[0] ?? {};
             rows.push({
               file,
-              accuracyScore: (result["accuracyScore"] as number | undefined) ?? null,
-              fluencyScore: (result["fluencyScore"] as number | undefined) ?? null,
-              completenessScore: (result["completenessScore"] as number | undefined) ?? null,
-              prosodyScore: (result["prosodyScore"] as number | undefined) ?? null,
+              accuracyScore: (best["AccuracyScore"] as number | undefined) ?? null,
+              fluencyScore: (best["FluencyScore"] as number | undefined) ?? null,
+              completenessScore: (best["CompletenessScore"] as number | undefined) ?? null,
+              prosodyScore: (best["ProsodyScore"] as number | undefined) ?? null,
             });
           } catch (err) {
             rows.push({
