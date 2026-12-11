@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "vocametrix",
   "display_name": "Vocametrix Voice Analysis",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Voice and speech analysis for speech-language pathologists: AVQI, CPP, jitter, shimmer, HNR, pronunciation scores, transcription and phonemes.",
   "long_description": "Official Vocametrix MCP server. Gives Claude access to the Vocametrix voice analysis API: acoustic voice measures computed with Praat (AVQI, DSI, CPP, jitter, shimmer, HNR, formants), pronunciation assessment, speech-to-text, French phoneme detection, stuttering analysis and speech-therapy assistants. Analyses use API credits of your Vocametrix account. Local audio files on this computer can be analysed directly.",
   "author": {
@@ -21,7 +21,9 @@
     "entry_point": "dist/server.js",
     "mcp_config": {
       "command": "node",
-      "args": ["${__dirname}/dist/server.js"],
+      "args": [
+        "${__dirname}/dist/server.js"
+      ],
       "env": {
         "VOCAMETRIX_API_KEY": "${user_config.api_key}",
         "VOCAMETRIX_MCP_LOCAL_FS": "1"
@@ -37,10 +39,21 @@
       "required": true
     }
   },
-  "keywords": ["voice", "speech", "speech therapy", "AVQI", "pronunciation", "phonemes"],
+  "keywords": [
+    "voice",
+    "speech",
+    "speech therapy",
+    "AVQI",
+    "pronunciation",
+    "phonemes"
+  ],
   "license": "MIT",
   "compatibility": {
-    "platforms": ["darwin", "win32", "linux"],
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
     "runtimes": {
       "node": ">=20.0.0"
     }

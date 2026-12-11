@@ -3,7 +3,7 @@
   "name": "io.github.pmarmaroli/vocametrix-mcp",
   "title": "Vocametrix Voice Analysis",
   "description": "Voice and speech analysis: AVQI, CPP, jitter/shimmer, HNR, pronunciation, transcription, phonemes.",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "websiteUrl": "https://www.vocametrix.com/tools/vocametrix-mcp",
   "repository": {
     "url": "https://github.com/Vocametrix/vocametrix-mcp",
@@ -27,7 +27,7 @@
     {
       "registryType": "npm",
       "identifier": "@vocametrix/mcp-server",
-      "version": "0.1.10",
+      "version": "0.1.11",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
