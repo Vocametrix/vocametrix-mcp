@@ -1,0 +1,19 @@
+# Only dist/, production node_modules, manifest.json, README.md and LICENSE go into vocametrix.mcpb.
+src/
+tests/
+scripts/
+docs/
+examples/
+media/
+chatgpt-plugin/
+.github/
+*.mcpb
+*.ts
+!*.d.ts
+tsconfig.json
+smithery.yaml
+smithery-config.json
+server.json
+SECURITY.md
+.env
+*.env

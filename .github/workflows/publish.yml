@@ -33,3 +33,49 @@ jobs:
       - run: npm run build
       - name: Publish with provenance
         run: npm publish --provenance --access public
+
+      # MCP Registry entry (server.json). The name io.github.pmarmaroli/* is a
+      # personal namespace: GitHub OIDC of this org repo cannot publish it, so
+      # the step logs in with a token of the pmarmaroli account, stored as the
+      # `npm` environment secret MCP_REGISTRY_GITHUB_TOKEN. Without it the step
+      # is skipped and the entry is published by hand (README, "Releasing").
+      - name: Publish to the MCP Registry
+        env:
+          MCP_REGISTRY_GITHUB_TOKEN: ${{ secrets.MCP_REGISTRY_GITHUB_TOKEN }}
+        run: |
+          if [ -z "$MCP_REGISTRY_GITHUB_TOKEN" ]; then
+            echo "::warning::MCP_REGISTRY_GITHUB_TOKEN not set: MCP Registry not updated."
+            exit 0
+          fi
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          # npm needs a moment before the registry can see the new version.
+          sleep 30
+          ./mcp-publisher login github --token "$MCP_REGISTRY_GITHUB_TOKEN"
+          ./mcp-publisher publish
+
+  # Claude Desktop extension, attached to the GitHub release of the tag under a
+  # fixed name, so https://github.com/Vocametrix/vocametrix-mcp/releases/latest/download/vocametrix.mcpb
+  # always gives the latest one. Needs no npm approval.
+  desktop-extension:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run build
+      - run: node --test tests/release-files.test.mjs
+      - run: npm prune --omit=dev
+      - run: npx -y @anthropic-ai/mcpb@2 validate manifest.json
+      - run: npx -y @anthropic-ai/mcpb@2 pack . vocametrix.mcpb
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" vocametrix.mcpb --clobber

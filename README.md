@@ -8,7 +8,22 @@ Gives any MCP-compatible AI assistant (Claude Desktop, Cursor, Cline, etc.) dire
 
 ## Quick start
 
-### Claude Desktop
+Setup guide for every assistant: [vocametrix.com/tools/vocametrix-mcp](https://www.vocametrix.com/tools/vocametrix-mcp).
+Every option needs a Vocametrix account ([registration](https://www.vocametrix.com/registration)); your API key and your personal connector URL are in your [profile](https://www.vocametrix.com/profile). MCP analysis uses API credits; the website subscription and trial do not cover API calls.
+
+### Claude.ai and Claude Desktop: custom connector (nothing to install)
+
+1. Copy your personal connector URL from your [Vocametrix profile](https://www.vocametrix.com/profile). It looks like `https://mcp.vocametrix.com/mcp?key=YOUR_API_KEY`.
+2. In Claude, open Settings → Connectors → Add custom connector, and paste the URL.
+3. In a conversation, enable Vocametrix in the tools menu.
+
+Claude cannot add a connector by itself: you add it once in Settings, then Claude can use it in every conversation.
+
+### Claude Desktop: one-click extension
+
+Download [vocametrix.mcpb](https://github.com/Vocametrix/vocametrix-mcp/releases/latest/download/vocametrix.mcpb) and open it with Claude Desktop (or drag it into Settings → Extensions). Claude Desktop asks for your API key and installs the server on your computer. This version can also analyse audio files stored on your computer.
+
+### Claude Desktop: configuration file
 
 Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
 
@@ -55,7 +70,7 @@ See [ChatGPT setup and release checks](docs/chatgpt-api.md) for the matching pla
 ### Voice quality (acoustic)
 | Tool | Description |
 |------|-------------|
-| `vocametrix_calculate_avqi` | Acoustic Voice Quality Index (AVQI) — overall dysphonia severity |
+| `vocametrix_calculate_avqi` | Acoustic Voice Quality Index (AVQI), compared with the cut-off of its language's validation study |
 | `vocametrix_calculate_dsi` | Dysphonia Severity Index (DSI) |
 | `vocametrix_calculate_cpp` | Cepstral Peak Prominence — breathiness, hoarseness |
 | `vocametrix_calculate_hnr` | Harmonics-to-Noise Ratio (multi-band) |
@@ -184,7 +199,15 @@ npm run inspector   # test with MCP Inspector
 
 ## MCP Registry
 
-Listed in the official [MCP Registry](https://registry.modelcontextprotocol.io/) under `io.github.pmarmaroli/vocametrix-mcp`. Available for one-click installation in MCP-compatible clients (Claude Desktop, Cursor, Zed, Windsurf, and more).
+Listed in the official [MCP Registry](https://registry.modelcontextprotocol.io/) under `io.github.pmarmaroli/vocametrix-mcp`, with the npm package and the hosted server (`server.json`).
+
+## Releasing
+
+1. `npm version <x.y.z>`: also sets the version in `manifest.json` (Claude Desktop extension) and `server.json` (MCP Registry).
+2. `git push && git push --tags`.
+3. Approve the `npm` environment in the "Publish to npm" run. The run publishes to npm, then to the MCP Registry if the `npm` environment has the secret `MCP_REGISTRY_GITHUB_TOKEN` (a GitHub token of the pmarmaroli account). Without it, publish by hand once npm shows the version: `mcp-publisher login github`, then `mcp-publisher publish`.
+4. The same run attaches `vocametrix.mcpb` to the GitHub release, with no approval.
+5. Pushing `master` redeploys the hosted server (`https://mcp.vocametrix.com/mcp`).
 
 ## Related projects
 

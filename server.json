@@ -2,18 +2,32 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pmarmaroli/vocametrix-mcp",
   "title": "Vocametrix Voice Analysis",
-  "description": "Clinical voice analysis MCP server — AVQI, DSI, jitter/shimmer, pronunciation assessment, and more.",
-  "version": "0.1.6",
-  "websiteUrl": "https://www.vocametrix.com/api-docs",
+  "description": "Voice and speech analysis: AVQI, CPP, jitter/shimmer, HNR, pronunciation, transcription, phonemes.",
+  "version": "0.1.10",
+  "websiteUrl": "https://www.vocametrix.com/tools/vocametrix-mcp",
   "repository": {
-    "url": "https://github.com/Vocametrix/vocametrix-mcp.git",
+    "url": "https://github.com/Vocametrix/vocametrix-mcp",
     "source": "github"
   },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.vocametrix.com/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Your Vocametrix API key, shown in your profile at https://www.vocametrix.com/profile",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@vocametrix/mcp-server",
-      "version": "0.1.6",
+      "version": "0.1.10",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
@@ -21,7 +35,7 @@
       "environmentVariables": [
         {
           "name": "VOCAMETRIX_API_KEY",
-          "description": "Your Vocametrix API key. Get one free at https://www.vocametrix.com/registration",
+          "description": "Your Vocametrix API key, shown in your profile at https://www.vocametrix.com/profile",
           "isRequired": true,
           "isSecret": true
         }

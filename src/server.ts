@@ -39,7 +39,13 @@ function buildServer(client: ReturnType<typeof createClient>, chatgpt = false) {
 
 function createDummyClient(): ReturnType<typeof createClient> {
   const missing = (): never => {
-    throw new Error("Vocametrix API key required. Provide your key via the x-api-key header. Get one at https://www.vocametrix.com/registration");
+    throw new Error(
+      "Vocametrix API key missing, so this connector cannot run analyses. " +
+      "In Claude, remove this connector and add it again with your personal connector URL " +
+      "(https://mcp.vocametrix.com/mcp?key=...), copied from https://www.vocametrix.com/profile. " +
+      "Other clients: send the key in the x-api-key header. " +
+      "No account yet: https://www.vocametrix.com/registration. Setup guide: https://www.vocametrix.com/tools/vocametrix-mcp",
+    );
   };
   return { sdk: null as never, apiKey: "", uploadFileId: missing, uploadBlobUrl: missing, uploadAudioFromBase64: missing, get: missing, post: missing };
 }
