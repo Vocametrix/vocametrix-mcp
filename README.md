@@ -94,7 +94,7 @@ See [ChatGPT setup and release checks](docs/chatgpt-api.md) for the matching pla
 |------|-------------|
 | `vocametrix_measure_sound_level` | Sound level in uncalibrated dB over a time window |
 | `vocametrix_extract_egemaps` | Geneva Minimalistic Acoustic Parameter Set, GeMAPS v01b (62 features) |
-| `vocametrix_detect_phonemes` | French phoneme detection with confidence scores and timestamps |
+| `vocametrix_detect_phonemes` | French phoneme detection with confidence scores and timestamps. Model `logatome-adultes-champion` by default (logatomes, adult speakers); `model: "baseline"` for continuous speech |
 | `vocametrix_classify_stuttering` | Dysfluency classification |
 
 ### AI agents
