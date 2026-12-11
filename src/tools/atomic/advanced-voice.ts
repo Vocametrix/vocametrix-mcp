@@ -107,7 +107,7 @@ export function registerAdvancedVoiceTools(server: McpServer, client: ApiClient)
   server.tool(
     "vocametrix_calculate_gne",
     "Calculate the Glottal-to-Noise Excitation (GNE) ratio from a sustained vowel. " +
-    "GNE ranges 0–1; values < 0.5 suggest increased noise (breathiness/hoarseness). " +
+    "GNE ranges 0–1; lower values mean more noise. No universal cut-off: report the value descriptively. " +
     "Computed via native Praat algorithm for clinical reliability. " +
     "BEFORE CALLING: Confirm the user has a sustained vowel recording " +
     "(/a/ held at comfortable pitch for 3+ s, minimal background noise). " +
@@ -131,7 +131,7 @@ export function registerAdvancedVoiceTools(server: McpServer, client: ApiClient)
     "vocametrix_calculate_h1_h2",
     "Calculate the formant-corrected H1*–H2* voice source measure from a sustained vowel. " +
     "H1*–H2* is sensitive to breathiness: positive values indicate breathy voice, " +
-    "negative values indicate pressed/tense voice. Normal range: −2 to +2 dB. " +
+    "negative values indicate pressed/tense voice. No universal cut-off: report the value descriptively. " +
     "BEFORE CALLING: Confirm the user has a sustained vowel recording " +
     "(/a/ held at comfortable pitch for 3+ s, minimal background noise). " +
     "If not, explain what it is and ask them to record one. " +

@@ -58,19 +58,19 @@ export function registerAudioMeasureTools(server: McpServer, client: ApiClient):
     "vocametrix_detect_phonemes",
     "Detect French phonemes in an audio recording using a deep-learning classifier. " +
     "Returns phoneme labels with confidence scores and timestamps. French only. " +
-    "By default uses the baseline model; pass model='logatome-champion' to use the " +
-    "logatome-trained classifier (better accuracy on logatome-type utterances used in speech therapy).",
+    "By default uses 'logatome-adultes-champion', the classifier trained on adult logatomes " +
+    "(short nonsense syllables used in speech therapy); pass model='baseline' for the baseline model.",
     {
       audioPath: audioPath,
-      model: z.literal("logatome-champion").optional()
-        .describe("Optional: pass 'logatome-champion' to use the logatome-trained classifier instead of the baseline"),
+      model: z.enum(["logatome-adultes-champion", "baseline"]).default("logatome-adultes-champion")
+        .describe("Classifier: 'logatome-adultes-champion' (default) or 'baseline'"),
     },
     ANALYSIS_TOOL,
     async ({ audioPath: path, model }) => {
       try {
         const fileId = await client.uploadFileId(path);
         const body: Record<string, unknown> = { fileId, language: "fr-FR" };
-        if (model) body["model"] = model;
+        if (model !== "baseline") body["model"] = model;
         const result = await client.post("/api/analyze-phonemes-live", body);
         return ok(result);
       } catch (e) { return translateError(e); }

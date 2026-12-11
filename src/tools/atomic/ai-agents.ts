@@ -8,8 +8,8 @@ export function registerAiAgentTools(server: McpServer, client: ApiClient): void
   // ── Interpret Voice Metrics ──────────────────────────────────────────────────
   server.tool(
     "vocametrix_interpret_voice_metrics",
-    "Translate raw voice metrics (jitter, shimmer, HNR, CPPS, F0, etc.) into clinical-language interpretation " +
-    "with severity classification (normal / mild / moderate / severe) and actionable recommendations. " +
+    "Describe raw voice metrics (jitter, shimmer, HNR, CPPS, F0, etc.) in clinician-readable language. " +
+    "Descriptive only: it gives no diagnosis, risk or severity (pathologyLevel and riskLevel are 'Not assessed'). " +
     "Useful when you have metric values from other tools and want a clinician-readable summary. " +
     "BEFORE CALLING: Pass metrics that come from Vocametrix measurement tools " +
     "(e.g. vocametrix_calculate_jitter_shimmer, vocametrix_calculate_hnr, vocametrix_calculate_cpp). " +

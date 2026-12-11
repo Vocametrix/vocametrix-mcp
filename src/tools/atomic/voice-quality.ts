@@ -83,7 +83,7 @@ export function registerVoiceQualityTools(server: McpServer, client: ApiClient):
   server.tool(
     "vocametrix_calculate_cpp",
     "Calculate Cepstral Peak Prominence (CPP) from a sustained vowel. " +
-    "Higher CPP = better voice quality. Typical normal CPP: 20–28 dB. " +
+    "Higher CPP = better voice quality. No universal cut-off: report the value descriptively. " +
     "Clinically sensitive to breathiness and hoarseness. " +
     "BEFORE CALLING: Confirm the user has a sustained vowel recording " +
     "(/a/ held at comfortable pitch for 3+ s, minimal background noise). " +
@@ -107,7 +107,7 @@ export function registerVoiceQualityTools(server: McpServer, client: ApiClient):
     "vocametrix_calculate_hnr",
     "Calculate multi-band Harmonics-to-Noise Ratio (HNR) across frequency bands (80–8000 Hz) " +
     "with age- and gender-specific norms. Higher HNR = cleaner voice. " +
-    "Normal HNR (500 Hz band): > 20 dB. Requires a sustained vowel. " +
+    "HNR has no universal cut-off: report the values descriptively. Requires a sustained vowel. " +
     "BEFORE CALLING: Confirm the user has a sustained vowel recording " +
     "(/a/ held at comfortable pitch for 3+ s, minimal background noise). " +
     "If not, explain what it is and ask them to record one. " +
@@ -135,8 +135,8 @@ export function registerVoiceQualityTools(server: McpServer, client: ApiClient):
   server.tool(
     "vocametrix_calculate_jitter_shimmer",
     "Calculate jitter (period perturbation, PPQ5) and shimmer (amplitude perturbation) from a sustained vowel. " +
-    "Normal jitter < 1.04%; normal shimmer < 3.81 dB. " +
-    "Elevated values indicate irregular vibration — associated with dysphonia. " +
+    "The 1.04% jitter and 3.81% shimmer references belong to MDVP, not Praat: " +
+    "do not label these values normal or abnormal, describe them. " +
     "BEFORE CALLING: Confirm the user has a sustained vowel recording " +
     "(/a/ held at comfortable pitch for 3+ s, minimal background noise). " +
     "If not, explain what it is and ask them to record one. " +

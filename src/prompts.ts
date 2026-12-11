@@ -29,13 +29,18 @@ ${assessment_json}
 
 ## Instructions
 Write a clinical interpretation report in ${report_language ?? "English"} that includes:
-1. **Summary**: One paragraph with the overall voice quality status
-2. **Key Findings**: Each metric with its value, normal range, and clinical significance
-3. **Severity Classification**: Overall dysphonia severity (normal / mild / moderate / severe)
-4. **Clinical Implications**: What the pattern suggests (e.g. breathiness, pressed phonation, vocal fatigue)
-5. **Recommendations**: Suggested next steps (further assessment, voice therapy approach, referral)
+1. **Summary**: One paragraph describing the measured values
+2. **Key Findings**: Each metric with its value and, only where one exists, the published reference
+   it is compared to (study, task, settings), e.g. AVQI cut-off of its language's validation study,
+   the Murton 14.45 dB CPPS reference on a sustained /a/
+3. **Perceptual Correlates**: What the pattern may relate to (e.g. breathiness, pressed phonation),
+   stated as hypotheses for the clinician to check, not as findings
+4. **Recommendations**: Suggested next steps (repeat measures, perceptual assessment, referral)
 
-Use validated thresholds. Be specific about which values are outside normal ranges and by how much.
+Do not infer a diagnosis, a clinical risk or a dysphonia severity (mild / moderate / severe) from
+these values, alone or combined. Jitter and shimmer references (1.04 %, 3.81 %) belong to MDVP, not
+Praat; HNR, GNE and H1-H2 have no universal cut-off: describe those values, do not label them normal
+or abnormal. See the vocametrix://thresholds/{metric} resources.
 Avoid jargon without explanation. The report should be readable by both clinicians and informed patients.`,
         },
       }],
@@ -78,7 +83,7 @@ Write a therapy outcome report that includes:
 1. **Overall Progress**: Was therapy effective? What changed most?
 2. **Metric-by-Metric Comparison**: Table showing pre vs post values with % change and clinical significance
 3. **Clinically Significant Changes**: Which improvements cross validated treatment thresholds?
-4. **Remaining Concerns**: Which metrics are still outside normal ranges?
+4. **Remaining Concerns**: Which metrics did not change, or moved away from a published reference where one exists?
 5. **Recommendations**: Continue current approach / modify therapy / discharge criteria met?
 
 Be quantitative. Highlight changes that are clinically meaningful (not just statistically different).

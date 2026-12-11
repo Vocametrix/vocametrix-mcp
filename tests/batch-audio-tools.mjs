@@ -118,7 +118,7 @@ async function main() {
     { name: "vocametrix_measure_sound_level",    args: { audioPath: blobUrl, startSec: 0.1 } },
     { name: "vocametrix_extract_egemaps",        args: { audioPath: blobUrl } },
     { name: "vocametrix_detect_phonemes",        args: { audioPath: blobUrl } },
-    { name: "vocametrix_detect_phonemes",        label: "detect_phonemes (logatome)", args: { audioPath: blobUrl, model: "logatome-champion" } },
+    { name: "vocametrix_detect_phonemes",        label: "detect_phonemes (logatome)", args: { audioPath: blobUrl, model: "logatome-adultes-champion" } },
     { name: "vocametrix_classify_stuttering",    args: { audioPath: blobUrl, pollIntervalMs: 3000, timeoutMs: 120000 }, perToolTimeoutMs: 150000 },
     { name: "vocametrix_calculate_cpp",          args: { sustainedVowelPath: blobUrl } },
     { name: "vocametrix_calculate_hnr",          args: { sustainedVowelPath: blobUrl, patientAge: 41, patientGender: "1" } },

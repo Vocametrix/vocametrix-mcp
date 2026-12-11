@@ -54,18 +54,17 @@ Where:
 - Requires voice range profile measurements
 - Sensitive to neuromuscular disorders, vocal fold paralysis`,
 
-  cpp: `# CPP / CPPS Clinical Thresholds (Cepstral Peak Prominence)
+  cpp: `# CPP / CPPS reference (Cepstral Peak Prominence)
 
-## Smoothed CPP (CPPS) — typical values
-- Normal voice (male):    CPPS > 12 dB
-- Normal voice (female):  CPPS > 9 dB
-- Borderline:             CPPS 6–9 dB
-- Dysphonic:              CPPS < 6 dB
+## Smoothed CPP (CPPS)
+- Reference: 14.45 dB on a sustained /a/ (Murton et al.), with the settings of that study.
+- A value on either side of it cannot establish or exclude a voice disorder.
+  Say "below / above the Murton /a/ reference", never "normal" or "dysphonic".
+- To our knowledge, no validated severity bands (mild / moderate / severe) exist for CPPS.
 
 ## CPP (unsmoothed, Praat)
-- Normal: 20–28 dB
-- Reduced: 15–20 dB
-- Severely reduced: < 15 dB
+- No universal cut-off: values depend on the task, the vowel and the analysis settings.
+  Report the value and compare it with the same speaker's earlier measures.
 
 ## Clinical notes
 - Higher CPP = stronger harmonic structure = better voice quality
@@ -73,19 +72,14 @@ Where:
 - More sensitive than jitter/shimmer for continuous speech
 - Can be measured on sustained vowels or running speech`,
 
-  hnr: `# HNR Clinical Thresholds (Harmonics-to-Noise Ratio, multi-band)
+  hnr: `# HNR reference (Harmonics-to-Noise Ratio, multi-band)
 
-## Band-specific normal ranges (Praat, adult)
-- HNR (80–500 Hz):    > 20 dB = normal
-- HNR (500–1500 Hz):  > 20 dB = normal
-- HNR (1500–2500 Hz): > 15 dB = normal
-- HNR (2500–3500 Hz): > 12 dB = normal
-
-## General interpretation
-- > 20 dB:    Normal voice
-- 15–20 dB:   Mild dysphonia
-- 10–15 dB:   Moderate dysphonia
-- < 10 dB:    Severe dysphonia
+## Cut-offs
+- HNR has no universal cut-off: published values are study-specific (task, vowel,
+  analysis settings, population). To our knowledge, no validated cut-off exists for
+  band HNR.
+- Report the values descriptively and compare them with the same speaker's earlier
+  measures. Do not classify them as normal or as mild / moderate / severe dysphonia.
 
 ## Clinical notes
 - Multi-band HNR captures band-specific noise patterns
@@ -93,26 +87,13 @@ Where:
 - Low HNR in high bands → pressed/strained voice
 - Age/gender norms differ: elderly voices typically show 2–4 dB lower HNR`,
 
-  "jitter-shimmer": `# Jitter and Shimmer Clinical Thresholds
+  "jitter-shimmer": `# Jitter and Shimmer reference
 
-## Jitter (period perturbation)
-- PPQ5 (5-point period perturbation quotient)
-  - Normal: < 1.04%
-  - Mild:   1.04 – 2.20%
-  - Severe: > 2.20%
-
-- Jitter (local, absolute)
-  - Normal: < 83.2 µs
-  - Pathological: > 83.2 µs
-
-## Shimmer (amplitude perturbation)
-- Shimmer (dB)
-  - Normal: < 3.81 dB
-  - Mild:   3.81 – 5.0 dB
-  - Severe: > 5.0 dB
-
-- Shimmer (local %)
-  - Normal: < 14.23%
+## MDVP references
+- Jitter 1.04 % and shimmer 3.81 % are references of MDVP (Kay Elemetrics), not of Praat.
+- Do not assign a status (normal, mild, severe, pathological) to the Praat jitter or
+  shimmer this server returns. Report the values descriptively and compare them with the
+  same speaker's earlier measures.
 
 ## Clinical notes
 - Elevated jitter → irregular vocal fold vibration → roughness perception
@@ -121,12 +102,11 @@ Where:
 - Not reliable for severely aperiodic voices (use CPP or HNR instead)
 - Reference: Teixeira & Gonçalves (2014), Dejonckere et al. (2001)`,
 
-  gne: `# GNE Clinical Thresholds (Glottal-to-Noise Excitation)
+  gne: `# GNE reference (Glottal-to-Noise Excitation)
 
-## Interpretation
-- Normal voice:   GNE > 0.50 (some labs: > 0.45)
-- Borderline:     GNE 0.35 – 0.50
-- Dysphonic:      GNE < 0.35
+## Cut-offs
+- GNE has no universal cut-off. Report the value descriptively; do not classify it as
+  normal, borderline or dysphonic.
 
 ## Scale
 - GNE ranges 0–1

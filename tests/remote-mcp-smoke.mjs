@@ -24,7 +24,7 @@ const DEFAULTS = {
   wav: "D:\\Github\\aphasix-model-fine-tuning\\data\\phase3_short_words\\713 Batch de 25\\batch_ABEILLE\\wavs\\abeille___2025-11-20___001.wav",
   locale: "fr-FR",
   tool: "transcribe",  // transcribe | phonemes
-  model: null,         // optional, e.g. "logatome-champion" for phonemes
+  model: null,         // optional, e.g. "baseline" for phonemes (default logatome-adultes-champion)
   timeoutMs: 180000,
 };
 

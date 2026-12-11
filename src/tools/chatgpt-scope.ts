@@ -27,8 +27,8 @@ const CHATGPT_DESCRIPTIONS: Record<string, string> = {
     "Detect French phonemes in an audio recording using a deep-learning classifier. " +
     "Returns phoneme labels with confidence scores and timestamps. French only. " +
     "Useful for French pronunciation practice. " +
-    "By default uses the baseline model; pass model='logatome-champion' to use the classifier " +
-    "trained on logatomes (short nonsense syllables).",
+    "By default uses 'logatome-adultes-champion', the classifier trained on adult logatomes " +
+    "(short nonsense syllables); pass model='baseline' for the baseline model.",
   vocametrix_check_syntax:
     "Analyze text for grammar and syntax errors with severity classification (error/warning/info). " +
     "Returns overall score, per-issue breakdown, corrected text, and readability statistics. " +
