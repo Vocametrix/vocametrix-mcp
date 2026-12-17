@@ -33,8 +33,8 @@ export function registerAudioMeasureTools(server: McpServer, client: ApiClient):
   // ── GeMAPS ──────────────────────────────────────────────────────────────────
   server.tool(
     "vocametrix_extract_egemaps",
-    "Extract the openSMILE GeMAPS v01b feature set (62 acoustic features, plus speech and silence percentage) " +
-    "from a sustained vowel. Features include F0, jitter, shimmer, HNR, formants, spectral slope and loudness. " +
+    "Extract the openSMILE eGeMAPS v02 feature set (88 acoustic features, the 62 of GeMAPS among them, plus speech and silence percentage) " +
+    "from a sustained vowel. Features include F0, jitter, shimmer, HNR, formants, spectral slope, loudness, MFCCs 1-4 and spectral flux. " +
     "Commonly used as input to machine-learning voice pathology classifiers. " +
     "BEFORE CALLING: Confirm the user has a sustained vowel recording " +
     "(/a/ held at comfortable pitch for 3+ s, minimal background noise). " +
