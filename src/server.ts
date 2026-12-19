@@ -141,6 +141,12 @@ if (port) {
       res.end(token);
       return;
     }
+    if (path === "/robots.txt") {
+      // API host only: crawlers that found /mcp links on vocametrix.com got 405 and reported it.
+      res.writeHead(200, { "Content-Type": "text/plain" });
+      res.end("User-agent: *\nDisallow: /\n");
+      return;
+    }
     if (path === "/mcp") {
       // Stateless mode: we create a fresh McpServer per HTTP request, so the
       // standalone GET SSE notification stream the SDK would open has no producer.

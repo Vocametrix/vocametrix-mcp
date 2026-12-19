@@ -105,3 +105,11 @@ test("ChatGPT endpoint authenticates independently and preserves API-credit call
   ]);
   assert.equal((await fetch(base + "/chatgpt/mcp", { headers: { Authorization: "Bearer account-a" } })).status, 405);
 });
+
+test("robots.txt keeps search engines away from the API endpoints", async (t) => {
+  const base = await launch(t, false);
+  const response = await fetch(base + "/robots.txt");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /^text\/plain/);
+  assert.equal(await response.text(), "User-agent: *\nDisallow: /\n");
+});
