@@ -14,8 +14,8 @@ export function registerFullTherapyWorkflow(server: McpServer, client: ApiClient
     "BEFORE CALLING: Confirm that wav2vecOutput comes from vocametrix_classify_stuttering's " +
     "summary_statistics — do not pass invented or placeholder data.",
     {
-      sessionMetadata: z.record(z.unknown()).describe("Session metadata (must include patient_id)"),
-      wav2vecOutput: z.record(z.unknown()).describe("wav2vec embeddings (must include summary_statistics)"),
+      sessionMetadata: z.record(z.string(), z.unknown()).describe("Session metadata (must include patient_id)"),
+      wav2vecOutput: z.record(z.string(), z.unknown()).describe("wav2vec embeddings (must include summary_statistics)"),
       patientAnamnesis: z.string().optional().describe("Patient demographics and clinical history"),
       pollIntervalMs: z.number().int().min(2000).default(5000).describe("Polling interval in ms"),
       timeoutMs: z.number().int().default(120000).describe("Max wait time in ms"),

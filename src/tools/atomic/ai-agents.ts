@@ -15,7 +15,7 @@ export function registerAiAgentTools(server: McpServer, client: ApiClient): void
     "(e.g. vocametrix_calculate_jitter_shimmer, vocametrix_calculate_hnr, vocametrix_calculate_cpp). " +
     "Do not invent or estimate values — passing arbitrary numbers produces misleading clinical output.",
     {
-      metrics: z.record(z.unknown()).describe("Voice metrics object (e.g. { jitter: 1.2, shimmer: 3.5, hnr: 18.0 })"),
+      metrics: z.record(z.string(), z.unknown()).describe("Voice metrics object (e.g. { jitter: 1.2, shimmer: 3.5, hnr: 18.0 })"),
       patientAge: z.number().int().min(0).max(120).describe("Patient age in years (0–120)"),
       patientGender: z.enum(["male", "female", "other"]).default("male").describe("Patient biological sex for norm reference"),
       languageCode: z.string().optional().default("en").describe("Language for the report (en, fr, etc.)"),

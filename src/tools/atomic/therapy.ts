@@ -15,8 +15,8 @@ export function registerTherapyTools(server: McpServer, client: ApiClient): void
     "summary_statistics — do not pass invented or placeholder data. " +
     "Passing arbitrary values will produce a clinically meaningless therapy plan.",
     {
-      sessionMetadata: z.record(z.unknown()).describe("Session metadata object (must include patient_id)"),
-      wav2vecOutput: z.record(z.unknown()).describe("wav2vec embeddings output (must include summary_statistics)"),
+      sessionMetadata: z.record(z.string(), z.unknown()).describe("Session metadata object (must include patient_id)"),
+      wav2vecOutput: z.record(z.string(), z.unknown()).describe("wav2vec embeddings output (must include summary_statistics)"),
       patientAnamnesis: z.string().optional().describe("Demographics, clinical history, and therapy background"),
     },
     STATEFUL_TOOL,

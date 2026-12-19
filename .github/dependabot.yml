@@ -1,0 +1,15 @@
+# Security updates only, grouped into one pull request per run instead of one
+# per package (five single-package PRs sat unmerged from October to December
+# 2026). open-pull-requests-limit: 0 turns off routine version updates; GitHub
+# still opens security updates for this entry.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
