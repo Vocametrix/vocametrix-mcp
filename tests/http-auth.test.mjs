@@ -113,3 +113,14 @@ test("robots.txt keeps search engines away from the API endpoints", async (t) =>
   assert.match(response.headers.get("content-type"), /^text\/plain/);
   assert.equal(await response.text(), "User-agent: *\nDisallow: /\n");
 });
+
+test("Muse ownership challenge is served only at its own token path", async (t) => {
+  process.env.MUSE_CHALLENGE_TOKEN = "fixture-muse-token";
+  t.after(() => { delete process.env.MUSE_CHALLENGE_TOKEN; });
+  const base = await launch(t, false);
+  const response = await fetch(base + "/.well-known/muse-challenge/fixture-muse-token");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /^text\/plain/);
+  assert.equal(await response.text(), "muse-challenge=fixture-muse-token");
+  assert.equal((await fetch(base + "/.well-known/muse-challenge/other-token")).status, 404);
+});

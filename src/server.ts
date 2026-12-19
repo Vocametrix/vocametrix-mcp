@@ -141,6 +141,12 @@ if (port) {
       res.end(token);
       return;
     }
+    const museToken = process.env["MUSE_CHALLENGE_TOKEN"];
+    if (museToken && path === `/.well-known/muse-challenge/${museToken}` && req.method === "GET") {
+      res.writeHead(200, { "Content-Type": "text/plain" });
+      res.end(`muse-challenge=${museToken}`);
+      return;
+    }
     if (path === "/robots.txt") {
       // API host only: crawlers that found /mcp links on vocametrix.com got 405 and reported it.
       res.writeHead(200, { "Content-Type": "text/plain" });
